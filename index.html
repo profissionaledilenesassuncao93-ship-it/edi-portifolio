@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <title>Edilene Santos | Analista de RH</title>
+  <meta name="description" content="Portfólio profissional de Edilene Santos, Analista de RH em Campinas-SP. Conheça projetos e entre em contato.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Edilene Santos | Analista de RH">
+  <meta property="og:description" content="Portfólio profissional de Edilene Santos, Analista de RH em Campinas-SP.">
+  <meta property="og:image" content="https://SEU-PROJETO.vercel.app/img/Dashboard%20Mobile%20de%20Moradores.png">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --bg-soft: #101b2e;
+      --surface: #142238;
+      --surface-2: #192b45;
+      --text: #f3f7ff;
+      --muted: #b7c5d9;
+      --line: rgba(180, 203, 232, .15);
+      --primary: #3b82f6;
+      --accent: #38bdf8;
+      --shadow: 0 18px 45px rgba(0, 0, 0, .24);
+      --header: rgba(11, 18, 32, .82);
+      --radius: 24px;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f8ff;
+      --bg-soft: #edf3fc;
+      --surface: #ffffff;
+      --surface-2: #f0f6ff;
+      --text: #142238;
+      --muted: #4b5d75;
+      --line: rgba(31, 57, 91, .14);
+      --primary: #1d4ed8;
+      --accent: #0284c7;
+      --shadow: 0 18px 45px rgba(35, 65, 105, .11);
+      --header: rgba(245, 248, 255, .88);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 8%, rgba(14, 165, 233, .13), transparent 34rem),
+        radial-gradient(ellipse at 5% 30%, rgba(37, 99, 235, .12), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 92px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--accent); font-size: .78rem; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--accent); }
+    h1, h2, h3 { font-family: "Poppins", sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(2.45rem, 6vw, 4.65rem); letter-spacing: -.055em; margin: 18px 0; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.04em; margin: 12px 0 14px; }
+    .gradient-text {
+      background: linear-gradient(100deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .section-heading { max-width: 680px; margin-bottom: 38px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+
+    /* Navegação */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 1000;
+      background: var(--header); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand {
+      font-family: "Poppins", sans-serif; font-weight: 800; font-size: 1.08rem;
+      text-decoration: none; letter-spacing: -.04em; white-space: nowrap;
+    }
+    .brand span { color: var(--accent); }
+    .nav-right, .nav-links { display: flex; align-items: center; }
+    .nav-right { gap: 24px; }
+    .nav-links { gap: 27px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .icon-button {
+      width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--surface); color: var(--text); cursor: pointer; font-size: 1rem;
+      display: inline-grid; place-items: center; transition: transform .2s, border-color .2s;
+    }
+    .icon-button:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .menu-toggle { display: none; }
+
+    /* Hero */
+    .hero { min-height: 720px; padding: 150px 0 86px; display: flex; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 62px; align-items: center; }
+    .hero-copy .lead { max-width: 610px; color: var(--muted); font-size: 1.08rem; margin: 0 0 16px; }
+    .hero-copy .location { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .92rem; margin: 22px 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      min-height: 49px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 21px; border-radius: 14px; font-weight: 700; font-size: .9rem;
+      text-decoration: none; border: 1px solid transparent; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: linear-gradient(110deg, var(--primary), #087fc9); color: #fff; box-shadow: 0 10px 25px rgba(37, 99, 235, .25); }
+    .btn-secondary { border-color: var(--line); background: var(--surface); color: var(--text); }
+    .hero-visual { position: relative; max-width: 500px; justify-self: end; width: 100%; }
+    .visual-glow {
+      position: absolute; inset: 8% 3% -4% 10%; border-radius: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--accent)); filter: blur(35px); opacity: .25;
+    }
+    .visual-frame {
+      position: relative; overflow: hidden; padding: 12px; border: 1px solid var(--line);
+      border-radius: 30px; background: linear-gradient(145deg, var(--surface), var(--bg-soft)); box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+    }
+    .visual-frame img { width: 100%; height: 350px; object-fit: cover; object-position: center; border-radius: 20px; }
+    .visual-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 17px 8px 7px; font-size: .82rem; color: var(--muted);
+    }
+    .visual-caption strong { color: var(--text); font-family: "Poppins", sans-serif; }
+
+    /* Projetos */
+    .projects { background: linear-gradient(180deg, transparent, rgba(37, 99, 235, .045), transparent); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px; }
+    .project-card {
+      min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); box-shadow: var(--shadow);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .project-card:hover { transform: translateY(-7px); border-color: rgba(56, 189, 248, .5); box-shadow: 0 24px 55px rgba(0,0,0,.2); }
+    .project-image { height: 250px; overflow: hidden; background: var(--surface-2); }
+    .project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .project-card:hover .project-image img { transform: scale(1.035); }
+    .project-content { padding: 25px; }
+    .project-content h3 { font-size: 1.25rem; margin: 0 0 9px; }
+    .project-content p { color: var(--muted); margin: 0 0 18px; font-size: .94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .tag { padding: 5px 11px; border-radius: 999px; color: #dbeafe; background: rgba(37, 99, 235, .2); border: 1px solid rgba(96, 165, 250, .25); font-size: .75rem; font-weight: 700; }
+    html[data-theme="light"] .tag { color: #1e40af; background: #e8f0ff; border-color: #c9dcff; }
+    .project-link { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Contato */
+    .contact-panel {
+      padding: clamp(28px, 5vw, 52px); border: 1px solid var(--line); border-radius: 30px;
+      background: linear-gradient(130deg, rgba(37, 99, 235, .16), rgba(14, 165, 233, .08)), var(--surface);
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .contact-panel p { max-width: 600px; margin: 0 auto 27px; color: var(--muted); }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .contact-link {
+      width: 52px; height: 52px; display: inline-grid; place-items: center; border-radius: 16px;
+      color: var(--text); background: var(--surface-2); border: 1px solid var(--line);
+      text-decoration: none; font-size: 1.2rem; transition: transform .2s, color .2s, border-color .2s;
+    }
+    .contact-link:hover { transform: translateY(-4px); color: var(--accent); border-color: var(--accent); }
+    .contact-note { margin-top: 20px !important; font-size: .78rem; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .84rem; }
+    .footer-wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .back-top { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .back-top:hover { text-decoration: underline; }
+
+    /* Entrada ao rolar */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (min-width: 1200px) { .hero { min-height: 760px; } }
+    @media (max-width: 850px) {
+      .hero { min-height: auto; padding: 132px 0 75px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-visual { justify-self: start; max-width: 560px; }
+      .visual-frame img { height: 330px; }
+      .project-grid { gap: 18px; }
+      .project-image { height: 215px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 520px); }
+      .section { padding: 70px 0; }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: inline-grid; }
+      .nav-right { gap: 9px; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 16px; right: 16px;
+        padding: 18px; border: 1px solid var(--line); border-radius: 18px;
+        background: var(--surface); box-shadow: var(--shadow); align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links li a { display: block; padding: 12px 8px; }
+      .hero { padding: 118px 0 60px; }
+      h1 { font-size: clamp(2.35rem, 12vw, 3.5rem); }
+      .hero-copy .lead { font-size: 1rem; }
+      .visual-frame img { height: 260px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-image { height: 230px; }
+      .project-content { padding: 22px; }
+      .footer-wrap { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Edilene Santos, início">Edilene<span>.</span></a>
+
+      <div class="nav-right">
+        <nav aria-label="Navegação principal">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Portfólio profissional</span>
+          <h1>Olá, sou <span class="gradient-text">Edilene Santos</span>.</h1>
+          <p class="lead"><strong>Analista de RH</strong>, com trajetória de 12 anos em Departamento Pessoal e Recursos Humanos. Experiência em rotinas de DP e interesse em transformar informações em análises claras para apoiar processos e decisões.</p>
+          <p class="location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Campinas – SP</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projetos">Conheça meus projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-secondary" href="curriculo/Edilene-Santos-CV.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Ver currículo</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="visual-frame">
+            <img src="img/Condominio.png" alt="Prévia de dashboard de condomínio desenvolvido no Power BI">
+            <div class="visual-caption">
+              <strong>Dados &amp; Recursos Humanos</strong>
+              <span>Portfólio 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projetos">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Trabalhos selecionados</span>
+          <h2>Meus <span class="gradient-text">projetos</span></h2>
+          <p>Conheça alguns projetos desenvolvidos com foco na organização e visualização de informações.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="img/Eletronicos.png" alt="Imagem do dashboard de eletrônicos criado no Power BI" loading="lazy">
+            </div>
+            <div class="project-content">
+              <h3>Dashboard de Eletrônicos</h3>
+              <p>Dashboard completo com três telas e menu retrátil, desenvolvido para facilitar a navegação e a análise das informações.</p>
+              <div class="tags"><span class="tag">Power BI</span></div>
+              <a class="project-link" href="https://bit.ly/4A076Zl" target="_blank" rel="noopener noreferrer">Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-image">
+              <img src="img/Condominio.png" alt="Imagem do dashboard de condomínio criado no Power BI" loading="lazy">
+            </div>
+            <div class="project-content">
+              <h3>Dashboard de Condomínio</h3>
+              <p>Dashboard completo com três telas e menu retrátil, com navegação organizada e visualização dos dados.</p>
+              <div class="tags"><span class="tag">Power BI</span></div>
+              <a class="project-link" href="https://bit.ly/4AfuUJE" target="_blank" rel="noopener noreferrer">Ver projeto <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <span class="eyebrow">Vamos conversar?</span>
+          <h2>Entre em <span class="gradient-text">contato</span></h2>
+          <p>Estou aberta a conexões profissionais e oportunidades. Será um prazer conversar sobre minha trajetória e compartilhar mais sobre meu trabalho.</p>
+          <div class="contact-links" aria-label="Canais de contato">
+            <!-- Substitua os endereços abaixo pelos seus contatos reais. -->
+            <a class="contact-link" href="mailto:[SEU-EMAIL]" aria-label="Enviar e-mail" title="E-mail"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+            <a class="contact-link" href="[SEU-LINKEDIN]" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <a class="contact-link" href="https://wa.me/[SEU-TELEFONE-COM-DDI]" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+          </div>
+          <p class="contact-note">Antes de publicar, substitua os links de contato pelos seus dados.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>© 2026 Edilene Santos</span>
+      <a class="back-top" href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      const themeIcon = themeToggle.querySelector("i");
+      const menuIcon = menuToggle.querySelector("i");
+
+      // Aplica a preferência salva; caso não exista, inicia no tema escuro.
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("edilene-portfolio-theme"); } catch (error) {}
+      root.dataset.theme = savedTheme === "light" ? "light" : "dark";
+
+      function updateThemeButton() {
+        const isLight = root.dataset.theme === "light";
+        themeIcon.className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
+        themeToggle.setAttribute("aria-label", isLight ? "Ativar tema escuro" : "Ativar tema claro");
+      }
+      updateThemeButton();
+
+      themeToggle.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("edilene-portfolio-theme", root.dataset.theme); } catch (error) {}
+        updateThemeButton();
+      });
+
+      function closeMenu() {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+        menuIcon.className = "fa-solid fa-bars";
+      }
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+        menuIcon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+      });
+
+      navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+      });
+
+      // Animações progressivas ao entrar na área visível.
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add("is-visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
